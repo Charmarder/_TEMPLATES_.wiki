@@ -1,3 +1,3 @@
 Welcome to the _TEMPLATES_ wiki!
 
-[[my internal link|internal-ref]]
+[[Vim Commands Cheat Sheet|Vim-Commands-Cheat-Sheet]]
