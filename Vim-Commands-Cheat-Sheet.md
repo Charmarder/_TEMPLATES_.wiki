@@ -7,6 +7,7 @@ http://vim.wikia.com/wiki/Learn_to_use_help
     :help netrw-putty
 
 ## Moving and Command mode
+
     hjkl        moving cursor
     0 | $       to begin/end of string
     ^           move to first non-blank
