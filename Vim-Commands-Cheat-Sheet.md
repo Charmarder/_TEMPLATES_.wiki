@@ -14,7 +14,7 @@
     :cd [path]       Change directory, by default - to home
     :cd %:h          Set working directory to current file is in
     :cd -            Change the directory to the previous directory you visited
-    set autochdir    Automaticaly change directory to current opening file
+    :set autochdir   Automaticaly change directory to current opening file
  
 ## Edit files via network
     :e <scp|ftp|sftp>://user@host//path/to/the/file.txt
@@ -38,7 +38,7 @@
     /{pattern}\C         Case sensitive search
     :noh                 No highlight
     %s'old'new'g         Replace old with new, globally
-    :[range]s/{pattern}/{string}/[gci] — Search and replace (in VISUAL mode – without [range] and in selected area)
+    :[range]s/{pattern}/{string}/[gci] — Search and replace (in VISUAL mode without [range])
 
     :vimgrep /regexp/ x:\SAMP_GUI\**\*.pm | :copen  Search in files and show list
     :%s/<\/\?\zs\(\a\+\)\ze[ >]/\L\1/g              Changing all tags to lowercase
@@ -61,15 +61,23 @@
 
 http://funix.ru/programs_utilities/vim-redaktirovanie-fajlov-osnovy-raboty.html 
 
-## Deleting (any deletion go to clipboard), Copying and Moving Text
-    DEL, x           Delete character under cursor
-    [N]x             Delete N characters
-    [N]dd            Delete N lines
-    [N]yy, [N]Y      Yank (copy) N lines
-    y12w             Yank 12 words after cursor
-    <N,M>ya          Yank lines from N to M included
-    p                Put the text from clipboard after cursor
+## Deleting, Copying and Moving Text
+Any deletion copy to registers. 
 
+    "{a-zA-Z0-9.%#:-"}  Use register {a-zA-Z0-9.%#:-"} for next delete, yank or put
+    :reg[isters] {arg}  Display contents of numbered and named registers that are mentioned in {arg}
+    DEL, x              Delete character under cursor
+    [N]x                Delete N characters
+    [N]dd               Delete N lines
+    [N]yy, [N]Y         Yank (copy) N lines
+    y12w                Yank 12 words after cursor
+    <N,M>ya             Yank lines from N to M included
+    p                   Put the text from clipboard after cursor
+
+    "ayy                Yank line to register a
+    "bdd                Cut line and put to register b
+    "С2d                Cut 3 lines and append to the end of register C
+ 
 ## Selecting Text (Visual Mode)
     v + hjkl             Start Visual mode per character
     V                    Start Visual mode linewise.
@@ -90,6 +98,107 @@ Highlight text you are interested in. Then, use some command on the text.
     =   filter through 'equalprg' option command 
     gq  format lines to 'textwidth' length 
 
+## Indents
+    [#]>                 shift selected right
+    [#]<                 shift selected left
+    [#]>>                shift line right
+    [#]<<                shift line left
+    :set tabstop=#       number of spaces to use for <Tab>
+    :set shiftwidth=#    number of spaces to use for each step of (auto)indent
+    :set [no]expandtab   replace <Tab> with spaces or not
+    :retab               apply <Tab> setting for file (tabstop и expandtab)
+ 
+## Work with Tabs (Tabs contain windows, only one Tab can be seen at a one time)
+    :tabnew {file}       Open new tab and edit {file}
+    :tabs                list of tabs
+    :tabn, gt            next tab
+    :tabp, gT            previous tab
+    <n>gt                go to tab <n>
+    :tabm [N]            move tab to last one or to after tab N
+## Work with Winfows (each window show a view onto one buffer - ussually a file)
+    Ctr+W, then
+      n | s              split current area into two windows with the same buffer horizontally
+      v                  split into two windows vertically
+      с                  close window
+      =                  set equil size of windows
+      hjkl               navigating splits
+## Work with buffers (some buffers can be hidden, a buffer can appear in more then one window)
+    :ls                  show all buffers
+    :bp | :bn            go to previous/next in buffer list
+    :b [name]            switch to buffer (<TAB> for autocomplete)
+    :bd                  delete current buffer, if last, vim close
+    :bd [name]           delete buffer by name
+
+http://vim.wikia.com/wiki/Buffers
+
+## Folding
+    zc                        close block
+    zo                        open block
+    zM                        close all blocks
+    zR                        open all blocks
+    za                        toggle
+    zf                        see :set foldmethod=manual
+    :set foldenable           on folding
+    :set foldmethod=syntax    folds are defined by syntax highlighting
+    :set foldmethod=indent    groups of lines with the same indent form a fold
+    :set foldmethod=manual    select area with v and zf
+    :set foldmethod=marker    use text markers to flag the start and end of folds
+    :set foldmarker=begin,end define markers of block begin and end
+     
+    set foldmethod=marker 
+    " Perl folding section 
+    let perl_fold = 1 
+    let perl_fold_blocks = 1 
+    let perl_nofold_packages = 0 
+
+## Marks
+    ma                   set local mark a
+    mB                   set global mark B
+    `c                   go to local mark c
+    y`a	                 yank text to unnamed buffer from cursor to position of mark a
+    `0                   jump to position in last file edited (when exited Vim)
+    :marks               list all the current marks
+
+http://vim.wikia.com/wiki/Using_marks
+
+## Spellchecking
+    mkdir -p ~/.vim/spell
+    cd ~/.vim/spell
+    wget http://ftp.vim.org/vim/runtime/spell/ru.koi8-r.sug
+    wget http://ftp.vim.org/vim/runtime/spell/ru.koi8-r.spl
+    wget http://ftp.vim.org/vim/runtime/spell/en.ascii.sug
+    wget http://ftp.vim.org/vim/runtime/spell/en.ascii.spl
+     
+    setlocal spell spelllang=ru,en   on spellchecking
+    set spell!                       on/off spellchecking during work
+    ]s                               go to next word with error
+    [s                               go to previous word with error
+    zg                               good word
+    zw                               wrong word
+    zG                               ignore word
+ 
+## Working with coding 
+    e ++enc=<encoding name>         edit file in encoding
+    w ++enc=<encoding name>         save file in new encoding
+    set fileencodings=utf-8,koi8-r  automatically defined encodings by priority
+
+## Print
+    :ha[rdcopy]                     print document
+    :set printoptions=duplex:off    off two-sided printing
+ 
+## Other 
+    :set [no]number     off/on lines numeration
+    :syntax <on|off>    on/off syntax highlighting
+    :set [no]wrap       enable (by default) or disable word wrap
+    :color <name>       select color schema (/usr/local/share/vim/vim72/colors/*.vim)
+    :set [no]wildmenu   command-line autocompletion matches are shown just above command-line
+    q:                  commands history
+    Ctrl+G              number of current line, total number of lines in file and it name
+    ga                  char information
+
 ## Work with help
 http://vim.wikia.com/wiki/Learn_to_use_help
+
+## See also
+https://www.fprintf.net/vimCheatSheet.html
 
