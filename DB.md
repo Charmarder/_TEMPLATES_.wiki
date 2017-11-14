@@ -30,3 +30,17 @@
     use mysql
     insert into user (host, user, password) values ('localhost', '$user', '*6028407E07FC9324650F21AB77FB454DDFF0A5BA');  # $password = 'Sti3H9_N'
     flush privileges;
+
+## Oracle
+**Find who lock table and delete locks:**
+
+    select object_id, object_name from user_objects where object_name = 'DISTRIBUTION_STATUS'
+
+    -- Get session IDs (SID):
+    select * from v$lock where id1=99389
+
+    -- Get session info:
+    select * from v$session where sid in (395, 396)
+
+    -- Kill sission:
+    alter system kill session '395,12645'
