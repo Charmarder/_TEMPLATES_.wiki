@@ -32,6 +32,27 @@
     flush privileges;
 
 ## Oracle
+**Oracle command line client**
+
+    sqlplus 'user/password[@DB]'  # where DB is SERVICE_NAME from tnsnames.ora file
+    echo "select 1 from dual;" | sqlplus -s username/password@host:1521/service
+
+**Environment Variables**
+
+    # Used by sqlplus for local db connection
+    ORACLE_SID=<SERVICE_NAME from tnsnames.ora>
+    # Used by sqlplus for remote db connection and will overrides the ORACLE_SID
+    TWO_TASK=<SERVICE_NAME>
+
+    export ORACLE_HOME=$ORACLE_HOME ORACLE_SID=$ORACLE_SID TWO_TASK=$TWO_TASK
+    export PATH=$ORACLE_HOME/bin:$PATH LD_LIBRARY_PATH=$ORACLE_HOME/lib:$LD_LIBRARY_PATH
+
+**Location of tnsnames.ora file**
+
+    # All Oracle SIDs which sqlplus can connect stored in this file
+    $ORACLE_HOME/network/admin/tnsnames.ora
+
+
 **Find who lock table and delete locks:**
 
     select object_id, object_name from user_objects where object_name = 'DISTRIBUTION_STATUS'
