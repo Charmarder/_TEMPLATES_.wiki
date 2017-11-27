@@ -1,3 +1,7 @@
+#### How to run VIM and open last session?
+Create Windows shortcut with command ‘gvim.exe -bd -c SessionOpenLast’
+
+
 ## Open, Save, Exit
     :e {file}        Edit {file}
     gf               Goto file. Edit the file whose name is under or after the cursor
