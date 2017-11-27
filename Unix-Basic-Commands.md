@@ -198,3 +198,6 @@ http://itknowledgeexchange.techtarget.com/itanswers/killing-old-unix-processes/
 
     ps -o etime,user,pid,args -u root | egrep ^"[ ]*[0-9]+-" | egrep -v ^"[ ]*[1-5]-" | egrep "pbrun|ssh" |  awk '{print $3}' | xargs kill -9
 
+#### Transfer file /tmp/FILE from host2 to host3, commands run from host1:
+    pbrun -a  # sets your kerberos credentials to be cached for use by pbrun
+    pbrun -h host2 su <username> -c uuencode /tmp/FILE /tmp/FILE | pbrun -h host3 su <username> -c uudecode
