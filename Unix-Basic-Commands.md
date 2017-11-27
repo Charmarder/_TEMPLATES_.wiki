@@ -179,4 +179,22 @@ https://github.com/trapd00r/LS_COLORS
     perl -pln -E '$_ =~ s/([0-9])/$1+1/e if $_ =~ /Argument ID="[0-9]"/' Commands.xml  > Commands.xml.new
 
 #### Execute command on several hosts
-    for z in ssng1452vhpis sstm9371vhpis szur1101vhpis sldn1306vhpis ; do echo $z && pbrun -h $z grep -c 'pattern' /full/path/to/file.pm ; done
+    for z in host1 host2 host3 ; do echo $z && pbrun -h $z grep -c 'pattern' /full/path/to/file.pm ; done
+
+#### Get link target directory
+    ls -l /path/to/link | sed 's/.*-> \(.*\)/\1/'
+
+#### Getting rid of Zombies 
+on Solaris: http://www.c0t0d0s0.org/archives/4778-Less-known-Solaris-features-Getting-rid-of-Zombies.html
+
+    ps -ecl | grep -w 'Z' | awk '{print $4}' | xargs preap
+
+on Linux: http://www.cyberciti.biz/tips/killing-zombie-process.html
+
+    ps aux | awk '{ print $8 " " $2 }' | grep -w Z
+
+#### Killing old (> 1 hour running) Unix processes (pbrun|ssh):
+http://itknowledgeexchange.techtarget.com/itanswers/killing-old-unix-processes/
+
+    ps -o etime,user,pid,args -u root | egrep ^"[ ]*[0-9]+-" | egrep -v ^"[ ]*[1-5]-" | egrep "pbrun|ssh" |  awk '{print $3}' | xargs kill -9
+
