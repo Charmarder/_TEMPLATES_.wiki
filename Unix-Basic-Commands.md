@@ -44,10 +44,11 @@
     ls -t               ... in time order (when modified) rather than in name order. 
     file files          Determine file type. 
 
-## Search File
+## Search File and dependencies
     find                search for files in a directory hierarchy
-    locate              find filenames quickly
+    ldd                 print shared object dependencies
     which               locate a program file in the user's path
+    locate              find filenames quickly
     make search name=mc
 http://en.wikipedia.org/wiki/Find
 
