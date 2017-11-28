@@ -150,22 +150,23 @@ https://github.com/trapd00r/LS_COLORS
     tail -f /var/log/httpd-error.log
 
 
-## Examples
-#### Find all folders with name contain '_c' and execute chmod 777
+## Examples of complex shell commands
+#### Using *find* command 
+    # Find all folders with name contain '_c' and execute chmod 777
     find . -type d | grep -i _c | xargs chmod 777
 
-#### Find 'use' in all *.pm files
+    # Find 'use' in all *.pm files
     find . -type f -name '*.pm' | xargs grep 'use'
 
-#### It can be used '\;' or '+'
+    # Use '-exec' instead of xargs. It can be terminated with '\;' or '+'
     pbrun find . -exec chown user:group {} \;
     pbrun find . -exec chmod 775 {} +
 
-#### Exclude dir1, dir2 and dir3
+    # Exclude dir1, dir2 and dir3
     find . -type d \( -name dir1 -o -name dir2 -o -name dir3 \) -prune -o -print
     find . -type d \( -name perl5 -o -name .svn -o -name .ssh -o -name log \) -prune -o -print | xargs grep -in 'word'
 
-#### Find all files where one of bits is not set
+    # Find all files where one of bits is not set
     find /sbclocal/dyn/SASSE/LWC/ \( ! -perm -664 \) -ls
 
 #### Change permissions and owner recursively 
@@ -178,8 +179,12 @@ https://github.com/trapd00r/LS_COLORS
 #### Icrement ID and save in new file
     perl -pln -E '$_ =~ s/([0-9])/$1+1/e if $_ =~ /Argument ID="[0-9]"/' Commands.xml  > Commands.xml.new
 
-#### Execute command on several hosts
+#### Using *for* operator
+    # Execute command on several hosts
     for z in host1 host2 host3 ; do echo $z && pbrun -h $z grep -c 'pattern' /full/path/to/file.pm ; done
+
+    # Copy all modified files
+    for file in $(svn status | awk '/^M/ {print $2}') ; do cp $file /var/tmp/ ; done
 
 #### Get link target directory
     ls -l /path/to/link | sed 's/.*-> \(.*\)/\1/'
