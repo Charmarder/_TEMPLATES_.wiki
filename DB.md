@@ -1,6 +1,6 @@
 ## SyBase - Adaptive Server Enterprise (ASE)
 ### Environment Variables
-    export SYBASE=/sbcimp/run/tp/sybase/OpenClientServer/v15.0ebf14855-KRBPRLM
+    export SYBASE=/path/to/sybase/OpenClientServer
     export SYBASE_OCS=OCS-15_0
     export ISQL=$SYBASE/$SYBASE_OCS/bin/isql
     export BCP=$SYBASE/$SYBASE_OCS/bin/bcp 
