@@ -1,5 +1,5 @@
 ## SyBase - Adaptive Server Enterprise (ASE)
-### Environment Variables
+#### Environment Variables
     export SYBASE=/path/to/sybase/OpenClientServer
     export SYBASE_OCS=OCS-15_0
     export ISQL=$SYBASE/$SYBASE_OCS/bin/isql
@@ -9,15 +9,15 @@
     export SYBASE_LIB=$SYBASE/$SYBASE_OCS/lib
     export LD_LIBRARY_PATH=$SYBASE_LIB:${LD_LIBRARY_PATH}
 
-### Interfaces file contains entries for all Sybase servers (Service Names)
+#### Interfaces file contains entries for all Sybase servers (Service Names)
     $SYBASE/interfaces
 
-### SyBase command line tools
+#### SyBase command line tools
     $SYBASE/$SYBASE_OCS/bin/isql -SServiceName -Uuserid -Ppassword
 
 
 ## Oracle
-### Environment Variables
+#### Environment Variables
     # Used by sqlplus for local db connection
     ORACLE_SID=<SERVICE_NAME from tnsnames.ora>
     # Used by sqlplus for remote db connection and will overrides the ORACLE_SID
@@ -26,19 +26,19 @@
     export ORACLE_HOME=$ORACLE_HOME ORACLE_SID=$ORACLE_SID TWO_TASK=$TWO_TASK
     export PATH=$ORACLE_HOME/bin:$PATH LD_LIBRARY_PATH=$ORACLE_HOME/lib:$LD_LIBRARY_PATH
 
-### Location of tnsnames.ora file
+#### Location of tnsnames.ora file
     # All Oracle SIDs which sqlplus can connect stored in this file
     $ORACLE_HOME/network/admin/tnsnames.ora
 
-### Perl liner to check connection and print list of user tables
+#### Perl liner to check connection and print list of user tables
     perl -I/path/to/cpan/lib -MDBI -e 'my $dbh = DBI->connect("dbi:Oracle:host:port/service","user","passwort") || die "Fail to connect: $DBI::errstr"; my $sth = $dbh->prepare(qq{SELECT table_name FROM user_tables}); $sth->execute(); print "List of tables:\n\n"; while(my $row = $sth->fetchrow_hashref() ) {my $aa = join(",", map{"$_: $row->{$_}"} keys %$row); print $aa} $sth->finish();'
 
-### Oracle command line client
+#### Oracle command line client
     sqlplus 'user/password[@DB]'  # where DB is SERVICE_NAME from tnsnames.ora file
     sqlplus 'username/password@host:port/service' 
     echo "select 1 from dual;" | sqlplus -s username/password@host:1521/service
 
-### Find who lock table and delete locks:
+#### Find who lock table and delete locks:
 
     select object_id, object_name from user_objects where object_name = 'DISTRIBUTION_STATUS'
 
@@ -53,10 +53,10 @@
 
 ## MySql
 
-### Export (template for .bat file):
+#### Export (template for .bat file):
     mysqldump --default-character-set=cp1251 auto >auto_data.sql
 
-### Import (template for .bat file):
+#### Import (template for .bat file):
     mysqladmin -f drop $db
     ::mysqladmin create $db
     mysql --execute="create database $db character set cp1251"
