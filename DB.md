@@ -13,12 +13,10 @@
 
 ## MySql
 
-**Export (template for .bat file):**
-
+### Export (template for .bat file):
     mysqldump --default-character-set=cp1251 auto >auto_data.sql
 
-**Import (template for .bat file):**
-
+### Import (template for .bat file):
     mysqladmin -f drop $db
     ::mysqladmin create $db
     mysql --execute="create database $db character set cp1251"
@@ -31,14 +29,19 @@
     insert into user (host, user, password) values ('localhost', '$user', '*6028407E07FC9324650F21AB77FB454DDFF0A5BA');  # $password = 'Sti3H9_N'
     flush privileges;
 
-## Oracle
-**Oracle command line client**
+## SQLite
+    sqlite3 database.sqldb 'select count(*) from table'
 
+## Oracle
+#### Oracle command line client
     sqlplus 'user/password[@DB]'  # where DB is SERVICE_NAME from tnsnames.ora file
+    sqlplus 'username/password@host:port/service' 
     echo "select 1 from dual;" | sqlplus -s username/password@host:1521/service
 
-**Environment Variables**
+### Perl liner to check connection and print list of user tables
+    perl -I/path/to/cpan/lib -MDBI -e 'my $dbh = DBI->connect("dbi:Oracle:host:port/service","user","passwort") || die "Fail to connect: $DBI::errstr"; my $sth = $dbh->prepare(qq{SELECT table_name FROM user_tables}); $sth->execute(); print "List of tables:\n\n"; while(my $row = $sth->fetchrow_hashref() ) {my $aa = join(",", map{"$_: $row->{$_}"} keys %$row); print $aa} $sth->finish();'
 
+#### Environment Variables
     # Used by sqlplus for local db connection
     ORACLE_SID=<SERVICE_NAME from tnsnames.ora>
     # Used by sqlplus for remote db connection and will overrides the ORACLE_SID
@@ -47,13 +50,13 @@
     export ORACLE_HOME=$ORACLE_HOME ORACLE_SID=$ORACLE_SID TWO_TASK=$TWO_TASK
     export PATH=$ORACLE_HOME/bin:$PATH LD_LIBRARY_PATH=$ORACLE_HOME/lib:$LD_LIBRARY_PATH
 
-**Location of tnsnames.ora file**
+#### Location of tnsnames.ora file
 
     # All Oracle SIDs which sqlplus can connect stored in this file
     $ORACLE_HOME/network/admin/tnsnames.ora
 
 
-**Find who lock table and delete locks:**
+#### Find who lock table and delete locks:
 
     select object_id, object_name from user_objects where object_name = 'DISTRIBUTION_STATUS'
 
