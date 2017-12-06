@@ -72,6 +72,11 @@
 ## SQLite
     sqlite3 database.sqldb 'select count(*) from table'
 
+## LDAP
+#### Use *ldapsearch*
+    ldapsearch [options] filter [attributes...]
+    ldapsearch -h <ldap server> -p <port> -w '<password>' -D <user dn> -b <base dn for search> "(cn=$role)" attr1 attr2
+
 ## SQL
 [MySQL - MySQL Extensions to ANSI SQL92](http://dba.fyicenter.com/Interview-Questions/MySQL/MySQL_MySQL_Extensions_to_ANSI_SQL92.html)
 
