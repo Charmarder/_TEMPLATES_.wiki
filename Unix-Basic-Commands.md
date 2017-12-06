@@ -149,6 +149,20 @@ https://github.com/trapd00r/LS_COLORS
     apachectl (start|stop|restart|fullstatus|status|graceful|configtest|help)
     tail -f /var/log/httpd-error.log
 
+## Proxy
+#### Set the environment variables:
+    export http_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
+    export https_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
+    export ftp_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
+
+#### How to use password protected proxy server using various command line options:
+    # You can simply use wget command as follows:
+    wget --proxy-user=USERNAME --proxy-password=PASSWORD http://path.to.domain.com/some.html
+    # Lynx command has the following syntax:
+    lynx -pauth=USER:PASSWORD http://domain.com/path/html.file
+    # Curl command has following syntax:
+    curl --proxy-user user:password http://url.com/
+
 
 ## Examples of complex shell commands
 #### Using *find* command 
