@@ -73,10 +73,6 @@ http://en.wikipedia.org/wiki/Find
     sort -r files           ... in reverse order. 
     sort -n files           ... numerically (puts 2 before 10 instead of after).
 
-## Fetch files from the net
-    wget [URL]      the non-interactive network down-loader
-    lwp-download    fetch large files from the net
- 
 ## Miscellaneous
     clear           Clears terminal screen. 
     wc              Count the number of characters, words, and lines in a file. 
@@ -87,6 +83,26 @@ http://en.wikipedia.org/wiki/Find
     cal month year  Display a calendar of the given month and year. Note: year must be fully qualified ("2003" and not "03")
 
     awk -F':' '{ print $1 }' /etc/passwd - get all user
+
+## Fetch files from the net
+    wget [URL]      the non-interactive network down-loader
+    curl            download files by FTP\HTTP, send requests, support a lot of protocols
+    lwp-download    fetch large files from the net
+ 
+## Proxy
+#### Set the environment variables:
+    export http_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
+    export https_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
+    export ftp_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
+
+#### How to use password protected proxy server using various command line options:
+    # You can simply use wget command as follows:
+    wget --proxy-user=USERNAME --proxy-password=PASSWORD http://path.to.domain.com/some.html
+    # Lynx command has the following syntax:
+    lynx -pauth=USER:PASSWORD http://domain.com/path/html.file
+    # Curl command has following syntax:
+    curl --proxy-user user:password http://url.com/
+
 
 ## Administration
 http://www.tutorialspoint.com/unix/unix-user-administration.htm
@@ -148,21 +164,6 @@ https://github.com/trapd00r/LS_COLORS
     sudo /usr/local/etc/rc.d/apache.sh stop|start
     apachectl (start|stop|restart|fullstatus|status|graceful|configtest|help)
     tail -f /var/log/httpd-error.log
-
-## Proxy
-#### Set the environment variables:
-    export http_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
-    export https_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
-    export ftp_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
-
-#### How to use password protected proxy server using various command line options:
-    # You can simply use wget command as follows:
-    wget --proxy-user=USERNAME --proxy-password=PASSWORD http://path.to.domain.com/some.html
-    # Lynx command has the following syntax:
-    lynx -pauth=USER:PASSWORD http://domain.com/path/html.file
-    # Curl command has following syntax:
-    curl --proxy-user user:password http://url.com/
-
 
 ## Examples of complex shell commands
 #### Using *find* command 
