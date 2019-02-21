@@ -1,3 +1,5 @@
+[Speed up calculation by running in parallel](https://perlmaven.com/speed-up-calculation-by-running-in-parallel)
+
 ## Perl one-liners
 [The top 10 tricks of Perl one-liners](https://blogs.oracle.com/ksplice/entry/the_top_10_tricks_of)
 
