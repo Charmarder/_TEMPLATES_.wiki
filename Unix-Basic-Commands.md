@@ -104,9 +104,9 @@ http://en.wikipedia.org/wiki/Find
     curl --proxy-user user:password http://url.com/
 
 
-## Some advanced Configuration and Administration
-http://www.tutorialspoint.com/unix/unix-user-administration.htm
-https://github.com/trapd00r/LS_COLORS - This is a collection of extension:color mappings
+## Advanced Administration and Configuration
+    http://www.tutorialspoint.com/unix/unix-user-administration.htm - Managing Users and Groups
+    https://github.com/trapd00r/LS_COLORS - This is a collection of extension:color mappings
  
 ## Bash shell commands
     Ctrl-Z, jobs, fg -- switch between tasks
