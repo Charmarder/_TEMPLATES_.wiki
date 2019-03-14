@@ -68,6 +68,7 @@ http://en.wikipedia.org/wiki/Find
     less                    Opposite of more
     head -n 20 file         Display first part of file (first 20 lines)
     tail                    Display the last part of a file
+    wc                      Count the number of characters, words, and lines in a file. 
  
     sort files              Order the lines in a file(s) alphabetically (not alter the files)
     sort -r files           ... in reverse order. 
@@ -75,7 +76,6 @@ http://en.wikipedia.org/wiki/Find
 
 ## Miscellaneous
     clear           Clears terminal screen. 
-    wc              Count the number of characters, words, and lines in a file. 
     date            Display the current local date and time. 
     who             Display a list of users currently logged in. 
     w               display who is logged in and what they are doing
@@ -89,8 +89,10 @@ http://en.wikipedia.org/wiki/Find
     curl            download files by FTP\HTTP, send requests, support a lot of protocols
     lwp-download    fetch large files from the net
  
-## Proxy
-#### Set the environment variables:
+## Network Communication
+https://zaiste.net/a_few_ways_to_execute_commands_remotely_using_ssh - A few ways to execute commands remotely using SSH
+
+#### Set Proxy environment variables:
     export http_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
     export https_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
     export ftp_proxy=http://DOMAIN\USERNAME:PASSWORD@SERVER:PORT
