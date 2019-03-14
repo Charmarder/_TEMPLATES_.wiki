@@ -104,11 +104,9 @@ http://en.wikipedia.org/wiki/Find
     curl --proxy-user user:password http://url.com/
 
 
-## Administration
+## Some advanced Configuration and Administration
 http://www.tutorialspoint.com/unix/unix-user-administration.htm
-
-## Solaris
-https://github.com/trapd00r/LS_COLORS
+https://github.com/trapd00r/LS_COLORS - This is a collection of extension:color mappings
  
 ## Bash shell commands
     Ctrl-Z, jobs, fg -- switch between tasks
