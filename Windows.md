@@ -13,3 +13,6 @@ Inspect output. Open site you have not recently visited. Run command again, look
 Prints the list of All Interfaces and the [IPv4/v6 Routing Table].
 #### Adding Static Route to the Routing Table
     route add Destination_Address MASK Subnet_Mask Gateway_IP Metric
+
+## MAC addresses
+    getmac - display the MAC address for network adapters on a system.
