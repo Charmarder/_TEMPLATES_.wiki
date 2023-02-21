@@ -24,3 +24,7 @@ Inspect output. Open site you have not recently visited. Run command again, look
     netsh interface ipv4 show interfaces
 #### Get a list of parameters associated with interface ID
     netsh interface ipv4 show interface <if id>
+#### How to Enable IP Routing
+1. Go to Run type "services.msc" without quotes
+1. Search the service "Routing and Remote Access", it will be disable by default.
+1. Right click on it and then select properties and change the "Startup Type"
