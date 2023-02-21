@@ -10,6 +10,7 @@ Inspect output. Open site you have not recently visited. Run command again, look
 
 # Networking Commands
 ## Manipulates network routing tables ([route](https://www.geeksforgeeks.org/routing-tables-in-computer-network/))
+Routing is the process of transferring packets between [**DIFFERENT**](https://docs.oracle.com/cd/E36784_01/html/E37474/ipplan-43.html) subnets.
 #### Prints the list of All Interfaces and the [IPv4/v6 Routing Table].
     route print 
 #### Adding Static Route to the Routing Table
@@ -25,6 +26,9 @@ Inspect output. Open site you have not recently visited. Run command again, look
 #### Get a list of parameters associated with interface ID
     netsh interface ipv4 show interface <if id>
 #### How to Enable IP Routing
-1. Go to Run type "services.msc" without quotes
-1. Search the service "Routing and Remote Access", it will be disable by default.
-1. Right click on it and then select properties and change the "Startup Type"
+1. Go to Run type "**services.msc**" without quotes
+1. Search the service "**Routing and Remote Access**", it will be disable by default.
+1. Right click on it and then select **Properties** and change the "**Startup Type**"
+1. Now apply and press ok
+1. Now right click the **Routing and Remote Access** service and press start and let the progress bar complete.
+1. Now go to run and type "**cmd**" to get command prompt and type "**ipconfig /all**". and you should see this line "**IP Routing Enabled. . . . . . . . : Yes**" which will be the third line. This means Routing has been enabled.
