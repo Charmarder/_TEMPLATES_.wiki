@@ -8,12 +8,19 @@
     netstat -an | find "EST"
 Inspect output. Open site you have not recently visited. Run command again, looking for new connection.
 
+# Networking Commands
 ## Manipulates network routing tables ([route](https://www.geeksforgeeks.org/routing-tables-in-computer-network/))
+#### Prints the list of All Interfaces and the [IPv4/v6 Routing Table].
     route print 
-Prints the list of All Interfaces and the [IPv4/v6 Routing Table].
 #### Adding Static Route to the Routing Table
     route add Destination_Address MASK Subnet_Mask Gateway_IP Metric
 
 ## MAC address determination
     getmac            display the MAC address for network adapters on a system.
     ipconfig /all     (ifconfig in Unix)
+
+## [Verifying IP Forwarding settings in a windows machine](https://support.tetcos.com/support/solutions/articles/14000098272-how-to-enable-ip-forwarding-in-windows-for-emulation-using-netsim-#:~:text=When%20using%20Windows%20operating%20systems,computers%20rather%20than%20just%20one.)
+#### Get a list of interfaces
+    netsh interface ipv4 show interfaces
+#### Get a list of parameters associated with interface ID
+    netsh interface ipv4 show interface <if id>
