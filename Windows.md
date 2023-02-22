@@ -32,3 +32,5 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
 1. Now apply and press ok
 1. Now right click the **Routing and Remote Access** service and press start and let the progress bar complete.
 1. Now go to run and type "**cmd**" to get command prompt and type "**ipconfig /all**". and you should see this line "**IP Routing Enabled. . . . . . . . : Yes**" which will be the third line. This means Routing has been enabled.
+
+\* [Routing and Remote Access Service (RRAS) not starting on Windows 11/10](https://www.thewindowsclub.com/routing-and-remote-access-service-rras-not-starting)
