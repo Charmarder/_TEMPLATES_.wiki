@@ -20,12 +20,10 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
     getmac            display the MAC address for network adapters on a system.
     ipconfig /all     (ifconfig in Unix)
 
-## [Verifying IP Forwarding settings in a windows machine](https://support.tetcos.com/support/solutions/articles/14000098272-how-to-enable-ip-forwarding-in-windows-for-emulation-using-netsim-#:~:text=When%20using%20Windows%20operating%20systems,computers%20rather%20than%20just%20one.)
-#### Get a list of interfaces
-    netsh interface ipv4 show interfaces
-#### Get a list of parameters associated with interface ID
-    netsh interface ipv4 show interface <if id>
-#### How to Enable IP Routing
+## IP Forwarding (Routing)
+RRAS (Routing and Remote Access Service) is a Microsoft API software router that lets businesses deploy VPN connections in order to provide the end-users with remote access to their organization’s network. It also lets you set up a site-to-site VPN connection between two servers.
+
+### How to Enable IP Routing
 1. Go to Run type "**services.msc**" without quotes
 1. Search the service "**Routing and Remote Access**", it will be disable by default.
 1. Right click on it and then select **Properties** and change the "**Startup Type**"
@@ -34,3 +32,9 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
 1. Now go to run and type "**cmd**" to get command prompt and type "**ipconfig /all**". and you should see this line "**IP Routing Enabled. . . . . . . . : Yes**" which will be the third line. This means Routing has been enabled.
 
 \* [Routing and Remote Access Service (RRAS) not starting on Windows 11/10](https://www.thewindowsclub.com/routing-and-remote-access-service-rras-not-starting)
+
+### [One more way verifying IP Forwarding settings](https://support.tetcos.com/support/solutions/articles/14000098272-how-to-enable-ip-forwarding-in-windows-for-emulation-using-netsim-#:~:text=When%20using%20Windows%20operating%20systems,computers%20rather%20than%20just%20one.)
+#### Get a list of interfaces
+    netsh interface ipv4 show interfaces
+#### Get a list of parameters associated with interface ID
+    netsh interface ipv4 show interface <if id>
