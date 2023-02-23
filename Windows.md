@@ -38,3 +38,9 @@ RRAS (Routing and Remote Access Service) is a Microsoft API software router that
     netsh interface ipv4 show interfaces
 #### Get a list of parameters associated with interface ID
     netsh interface ipv4 show interface <if id>
+
+
+***
+
+* [Introduction to Hyper-V on Windows 10](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/)
+* [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/ru-ru/windows/wsl/faq)
