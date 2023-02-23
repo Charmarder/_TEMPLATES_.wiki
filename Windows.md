@@ -21,7 +21,7 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
     ipconfig /all     (ifconfig in Unix)
 
 ## IP Forwarding (Routing)
-RRAS (Routing and Remote Access Service) is a Microsoft API software router that lets businesses deploy VPN connections in order to provide the end-users with remote access to their organization’s network. It also lets you set up a site-to-site VPN connection between two servers.
+**RRAS** (Routing and Remote Access Service) is a Microsoft API software router that lets businesses deploy VPN connections in order to provide the end-users with remote access to their organization’s network. It also lets you set up a **site-to-site VPN** connection between two servers.
 
 ### How to Enable IP Routing
 1. Go to Run type "**services.msc**" without quotes
