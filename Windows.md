@@ -57,7 +57,7 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
 ## [Troubleshooting Tools](https://openvpn.net/vpn-server-resources/troubleshooting-reaching-systems-over-the-vpn-tunnel/)
 * TCPdump - Linux command line tool to visualize network packets
 * [WireShark](https://www.wireshark.org/) - Windows GUI tool to visualize network packets
-* [Advanced IP Scanner](https://www.advanced-ip-scanner.com/) - Reliable and free network scanner to analyze LAN
+* [Advanced IP Scanner](https://www.advanced-ip-scanner.com/) ([video](https://youtu.be/sdU1oTxPKbg)) - Reliable and free network scanner to analyze LAN
 
 ***
 
