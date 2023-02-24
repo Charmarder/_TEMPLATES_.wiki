@@ -10,14 +10,18 @@ Inspect output. Open site you have not recently visited. Run command again, look
 
 
 # Networking Commands
-
-[Main Commands [ipconfig, ping, arp, tracert, netstat]](https://www.youtube.com/watch?v=Og3A4WCzD8Y&ab_channel=PLCGurus.NET)
+[Main Commands](https://www.youtube.com/watch?v=Og3A4WCzD8Y&ab_channel=PLCGurus.NET) 
+[[ipconfig](https://youtu.be/Og3A4WCzD8Y?t=206), 
+[ping](https://youtu.be/Og3A4WCzD8Y?t=443), 
+[arp](https://youtu.be/Og3A4WCzD8Y?t=666), 
+[tracert](https://youtu.be/Og3A4WCzD8Y?t=878), 
+[netstat](https://youtu.be/Og3A4WCzD8Y?t=1018)]
 
     ipconfig /?      (ifconfig in Unix) View TCP/IP configuration information
     ping /?          Check connectivity between network devices
     arp /?           (**Address Resolution Protocol**) View/manage local ARP cache
     tracert /?       (traceroute) View entire path a packet takes to get from one networking device to another
-    netstat /?       Display TCP/IP statistics and connections
+    netstat /?       Display TCP/IP statistics and connections (-a, -o)
 
 ## MAC address determination
     getmac            Display the MAC addresses for network adapters on a system.
@@ -50,6 +54,10 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
 #### Get a list of parameters associated with interface ID
     netsh interface ipv4 show interface <if id>
 
+## [Troubleshooting Tools](https://openvpn.net/vpn-server-resources/troubleshooting-reaching-systems-over-the-vpn-tunnel/)
+* TCPdump - Linux command line tool to visualize network packets
+* [WireShark](https://www.wireshark.org/) - Windows GUI tool to visualize network packets
+* [Advanced IP Scanner](https://www.advanced-ip-scanner.com/) - Reliable and free network scanner to analyze LAN
 
 ***
 
