@@ -36,6 +36,8 @@ Routing is the process of transferring packets between [**DIFFERENT**](https://d
     route add Destination_Address MASK Subnet_Mask Gateway_IP Metric
 
 ## IP Forwarding (Routing)
+IP forwarding is the function in an operating system that allows it to accept an incoming network packet on one network interface, and if the destination is on another network, to forward it there.
+
 **RRAS** (Routing and Remote Access Service) is a Microsoft API software router that lets businesses deploy VPN connections in order to provide the end-users with remote access to their organization’s network. It also lets you set up a **site-to-site VPN** connection between two servers.
 
 ### [How to Enable IP Routing](https://www.wikihow.com/Enable-IP-Routing#Another-easier-method-for-Windows-7)
