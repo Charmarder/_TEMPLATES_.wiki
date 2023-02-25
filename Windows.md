@@ -28,7 +28,7 @@ Inspect output. Open site you have not recently visited. Run command again, look
     ipconfig /all     See **Physical Address** lines (ifconfig in Unix)
     arp -a            Displays the IP-to-Physical address translation ARP tables for all interfaces
 
-## Manipulates network routing tables ([route](https://www.geeksforgeeks.org/routing-tables-in-computer-network/))
+## Managing Network [Routing Tables](https://www.geeksforgeeks.org/routing-tables-in-computer-network/) (route /?)
 Routing is the process of transferring packets between [**DIFFERENT**](https://docs.oracle.com/cd/E36784_01/html/E37474/ipplan-43.html) subnets.
 #### Prints the list of All Interfaces and the [IPv4/v6 Routing Table].
     route print 
