@@ -46,9 +46,10 @@
 
 ## Search File and dependencies
     find                search for files in a directory hierarchy
+    locate              find filenames quickly, works faster than find command as it uses the updatedb database, instead of search real system
     ldd                 print shared object dependencies
     which               locate a program file in the user's path
-    locate              find filenames quickly
+    whereis             locate the binary, source, and manual-page files for a command
     make search name=mc
 http://en.wikipedia.org/wiki/Find
 
