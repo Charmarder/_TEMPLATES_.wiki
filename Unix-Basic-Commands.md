@@ -12,6 +12,7 @@
 
 ## Gathering System Information
     uname -a            print name of current system
+    lsb_release -a      check Ubuntu version
     isainfo -b          Solaris 64 bit or 32 bit (for Linux see 'uname -a')
     ps ax               static list of current system processes
     ps aux              constantly updated list of running processes
