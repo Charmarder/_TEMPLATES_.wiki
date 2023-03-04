@@ -2,7 +2,7 @@
 # Update System Repositories and Update System
     sudo apt update && sudo apt upgrade
 
-# Install network commands
+# Install Network Commands
 ## Install ping
     sudo apt install iputils-ping
 ## Install traceroute
