@@ -31,4 +31,5 @@ Flags (options):
 
 #### Using lsof Command
 Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-command-examples-in-linux/), which is used to list open files in Linux. Since [everything is a file in Unix/Linux](https://www.tecmint.com/explanation-of-everything-is-a-file-and-types-of-files-in-linux/), an open file may be a stream or a network file.
+
     sudo lsof -i
