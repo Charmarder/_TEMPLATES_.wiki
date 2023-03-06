@@ -39,15 +39,36 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
     sudo iptables -L [chain [rulenum]] -v --line-numbers
 #### Print the rules in a chain or all chains, it allows to make backup
     sudo iptables -S [chain [rulenum]]
-#### Add rules to the end of INPUT chain
-    # basic syntax, options must be in this order:
+#### Basic syntax, options must be in this order:
     sudo iptables -A <chain> -i <interface> -p <protocol (tcp/udp) > -s <source> --dport <port no.>  -j <target>
-    # Enabling Connections on HTTP, SSH, and SSL Port
-    sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-    sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
-    sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
-    # Dropping all Other Traffic
-    sudo iptables -A INPUT -j DROP
+
+#### Example of /etc/iptables/rules.v4
+    *filter
+    # Allow all loopback (lo0) traffic and reject traffic to localhost that does not originate from lo0.
+    -A INPUT -i lo -j ACCEPT
+    -A INPUT ! -i lo -s 127.0.0.0/8 -j REJECT
+    # Allow ping.
+    -A INPUT -p icmp -m state --state NEW --icmp-type 8 -j ACCEPT
+    # Allow SSH connections.
+    -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
+    # Allow HTTP and HTTPS connections from anywhere (the normal ports for web servers).
+    -A INPUT -p tcp --dport 80 -m state --state NEW -j ACCEPT
+    -A INPUT -p tcp --dport 443 -m state --state NEW -j ACCEPT
+    # Allow inbound traffic from established connections. This includes ICMP error returns.
+    -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+    # Log what was incoming but denied (optional but useful).
+    -A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables_INPUT_denied: " --log-level 7
+    # Reject all other inbound.
+    -A INPUT -j REJECT
+
+    # Log any traffic that was sent to you for forwarding (optional but useful).
+    -A FORWARD -m limit --limit 5/min -j LOG --log-prefix "iptables_FORWARD_denied: " --log-level 7
+    # Reject all traffic forwarding.
+    -A FORWARD -j REJECT
+    COMMIT
+
+For example of **/etc/iptables/rules.v6** see [Базовая настройка безопасности Linux-систем](https://oblako.kz/help/linux/security-linux)
+
 #### Insert rule to position 1 of INPUT chain
     # Enabling Traffic on Localhost
     sudo iptables -I INPUT 1 -i lo -j ACCEPT
@@ -60,4 +81,6 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
 
 * [Iptables Tutorial – Securing Ubuntu VPS with Linux Firewall](https://www.hostinger.com/tutorials/iptables-tutorial#:~:text=3%20%E2%80%93%20Persisting%20Changes-,What%20is%20Iptables%2C%20and%20How%20Does%20It%20Work%3F,incoming%20and%20outgoing%20data%20packets.)
 * [The Beginner’s Guide to iptables, the Linux Firewall](https://www.howtogeek.com/177621/the-beginners-guide-to-iptables-the-linux-firewall/)
+* [How to Log Linux IPTables Firewall Dropped Packets to a Log File](https://www.thegeekstuff.com/2012/08/iptables-log-packets/)
+* [25 Most Frequently Used Linux IPTables Rules Examples](https://www.thegeekstuff.com/2011/06/iptables-rules-examples/)
 * [ВЫХОД В ИНТЕРНЕТ ЧЕРЕЗ ДОМАШНИЙ МАРШРУТИЗАТОР И VPN](https://vpnki.ru/blog-doit/default-route)
