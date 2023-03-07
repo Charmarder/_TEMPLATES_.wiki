@@ -79,8 +79,17 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
     sudo iptables -I INPUT 15 -p gre -j ACCEPT
     sudo iptables -I INPUT 16 -p tcp --dport 1723 -j ACCEPT
 
+#### Testing your Firewall
+    # Use the telnet command to see if firewall allows to connect to port 80:
+    telnet www.cyberciti.biz 80
+    # You can use nmap to probe your own server using the following syntax:
+    nmap -sS -p 80 www.cyberciti.biz
+
 * [Iptables Tutorial – Securing Ubuntu VPS with Linux Firewall](https://www.hostinger.com/tutorials/iptables-tutorial#:~:text=3%20%E2%80%93%20Persisting%20Changes-,What%20is%20Iptables%2C%20and%20How%20Does%20It%20Work%3F,incoming%20and%20outgoing%20data%20packets.)
-* [The Beginner’s Guide to iptables, the Linux Firewall](https://www.howtogeek.com/177621/the-beginners-guide-to-iptables-the-linux-firewall/)
+* [The Beginner’s Guide to iptables, the Linux Firewall](https://www.howtogeek.com/177621/the-beginners-guide-to-iptables-the-linux-firewall/) - Policy Chain Default Behavior
+* [Iptables Tutorial: Ultimate Guide to Linux Firewall](https://phoenixnap.com/kb/iptables-tutorial-linux-firewall) - default tables and chains, targets
+* [How iptables tables and chains are traversed](https://unix.stackexchange.com/questions/189905/how-iptables-tables-and-chains-are-traversed) - iptables workflow
+
 * [How to Log Linux IPTables Firewall Dropped Packets to a Log File](https://www.thegeekstuff.com/2012/08/iptables-log-packets/)
 * [25 Most Frequently Used Linux IPTables Rules Examples](https://www.thegeekstuff.com/2011/06/iptables-rules-examples/)
 * [ВЫХОД В ИНТЕРНЕТ ЧЕРЕЗ ДОМАШНИЙ МАРШРУТИЗАТОР И VPN](https://vpnki.ru/blog-doit/default-route)
