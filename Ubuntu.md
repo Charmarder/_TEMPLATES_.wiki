@@ -79,7 +79,7 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
     sudo iptables -I INPUT 15 -p gre -j ACCEPT
     sudo iptables -I INPUT 16 -p tcp --dport 1723 -j ACCEPT
 
-#### Testing your Firewall
+#### [Testing your Firewall](https://webguy.vip/example-of-iptables/)
     # Use the telnet command to see if firewall allows to connect to port 80:
     telnet www.cyberciti.biz 80
     # You can use nmap to probe your own server using the following syntax:
