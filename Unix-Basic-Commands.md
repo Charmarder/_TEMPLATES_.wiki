@@ -156,7 +156,7 @@ https://github.com/trapd00r/LS_COLORS - This is a collection of extension:color 
  
 ## Ports Bounce (Пробрасывание портов)
     1) w -n porta-one
-    /home/gonzo/prtunnel-0.2.1/prtunnel -D -t direct -T /32 3389   3389
+    /home/gonzo/[prtunnel](https://github.com/joshb/prtunnel)-0.2.1/prtunnel -D -t direct -T /32 3389   3389
     killall -9 prtunnel
     2) bounce [-a localaddr] [-p 3389] machine 3389
 
