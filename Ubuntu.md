@@ -81,7 +81,7 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
 
 
 #### Port Forwarding
-    # Routes all traffic that comes to the port 442 to 22. Now incoming ssh connection can come from both port 22 and 422.
+    # Routes all traffic that comes to the port 442 to 22. Now ssh connection can come from both port 22 and 422.
     iptables -t nat -A PREROUTING -p tcp -d 192.168.102.37 --dport 422 -j DNAT --to 192.168.102.37:22
 
 
