@@ -79,6 +79,12 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
     sudo iptables -I INPUT 15 -p gre -j ACCEPT
     sudo iptables -I INPUT 16 -p tcp --dport 1723 -j ACCEPT
 
+
+#### Port Forwarding
+    # Routes all traffic that comes to the port 442 to 22. Now incoming ssh connection can come from both port 22 and 422.
+    iptables -t nat -A PREROUTING -p tcp -d 192.168.102.37 --dport 422 -j DNAT --to 192.168.102.37:22
+
+
 #### [Testing your Firewall](https://webguy.vip/example-of-iptables/)
     # Use the telnet command to see if firewall allows to connect to port 80:
     telnet www.cyberciti.biz 80
