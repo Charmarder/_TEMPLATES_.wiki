@@ -87,8 +87,9 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
 * [How To Forward Ports through a Linux Gateway with Iptables](https://www.digitalocean.com/community/tutorials/how-to-forward-ports-through-a-linux-gateway-with-iptables)
 
 #### [Testing your Firewall](https://webguy.vip/example-of-iptables/)
-    # Use the telnet command to see if firewall allows to connect to port 80:
+    # Use the telnet/curl command to see if firewall allows to connect to port 80:
     telnet www.cyberciti.biz 80
+    curl --connect-timeout 5 ip_or_domain
     # You can use nmap to probe your own server using the following syntax:
     nmap -sS -p 80 www.cyberciti.biz
 
