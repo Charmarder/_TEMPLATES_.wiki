@@ -34,11 +34,14 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
 
     sudo lsof -i
 
+
 # Iptables – Linux Firewall (iptables -h)
 #### List the rules in a chain or all chains
+    # List the rules
     sudo iptables -L [chain [rulenum]] -v --line-numbers
-#### Print the rules in a chain or all chains, it allows to make backup
+    # Print the rules, it allows to make backup
     sudo iptables -S [chain [rulenum]]
+
 #### Basic syntax, options must be in this order:
     sudo iptables -A <chain> -i <interface> -p <protocol (tcp/udp) > -s <source> --dport <port no.>  -j <target>
 
@@ -69,15 +72,15 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
 
 For example of **/etc/iptables/rules.v6** see [Базовая настройка безопасности Linux-систем](https://oblako.kz/help/linux/security-linux)
 
-#### Insert rule to position 1 of INPUT chain
-    # Enabling Traffic on Localhost
+#### Insert rules to position 1 of INPUT chain
+    # Enabling Traffic on Localhost, Insert to position 1 of INPUT chain
     sudo iptables -I INPUT 1 -i lo -j ACCEPT
-#### Delete rule 15 from INPUT chain
-    sudo iptables -D INPUT 15
-
-#### Insert 2 rules to position 15 and 16 to enable PPTP VPN
+    # Insert 2 rules to position 15 and 16 to enable PPTP VPN
     sudo iptables -I INPUT 15 -p gre -j ACCEPT
     sudo iptables -I INPUT 16 -p tcp --dport 1723 -j ACCEPT
+
+#### Delete rule 15 from INPUT chain
+    sudo iptables -D INPUT 15
 
 
 #### Port Forwarding
@@ -97,6 +100,14 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
 * [How To Test your Firewall Configuration with Nmap and Tcpdump](https://www.digitalocean.com/community/tutorials/how-to-test-your-firewall-configuration-with-nmap-and-tcpdump)
 
 #### More information about **iptables**
+    # See the manual page
+    man iptables
+    # See the help using
+    iptables -h
+    # To see help with specific commands and targets/match
+    iptables -j DROP -h
+    iptables -m mark -h
+
 * [Iptables Tutorial – Securing Ubuntu VPS with Linux Firewall](https://www.hostinger.com/tutorials/iptables-tutorial#:~:text=3%20%E2%80%93%20Persisting%20Changes-,What%20is%20Iptables%2C%20and%20How%20Does%20It%20Work%3F,incoming%20and%20outgoing%20data%20packets.) - Installing Iptables, Defining Chain Rules, Persisting Changes
 
 * [The Beginner’s Guide to iptables, the Linux Firewall](https://www.howtogeek.com/177621/the-beginners-guide-to-iptables-the-linux-firewall/) - Policy Chain Default Behavior
