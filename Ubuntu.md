@@ -92,9 +92,15 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
 #### [Testing your Firewall](https://webguy.vip/example-of-iptables/)
     # Use the telnet/curl command to see if firewall allows to connect to port 80:
     telnet www.cyberciti.biz 80
-    curl --connect-timeout 5 ip_or_domain
+    curl --connect-timeout 5 <ip_or_domain:port>
     # You can use nmap to probe your own server using the following syntax:
     nmap -sS -p 80 www.cyberciti.biz
+
+    # For iptable logging rsyslog should be installed
+    sudo apt install rsyslog
+    # By default, iptables logs are sent to the kernel’s message buffer.
+    # To enable log to file add line to syslog configuration file /etc/rsyslog.conf
+    kern.* /var/log/iptables.log
 
 * [How to Log Linux IPTables Firewall Dropped Packets to a Log File](https://www.thegeekstuff.com/2012/08/iptables-log-packets/)
 * [How To Test your Firewall Configuration with Nmap and Tcpdump](https://www.digitalocean.com/community/tutorials/how-to-test-your-firewall-configuration-with-nmap-and-tcpdump)
