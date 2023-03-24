@@ -35,7 +35,7 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
     sudo lsof -i
 
 
-# Iptables – Linux Firewall (iptables -h)
+# Iptables – Linux Kernel Firewall (iptables -h)
 #### List the rules in a chain or all chains
     # List the rules
     sudo iptables -L [chain [rulenum]] -v --line-numbers
@@ -86,6 +86,15 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
 #### Port Forwarding
     # Routes all traffic that comes to the port 442 to 22. Now ssh connection can come from both port 22 and 422.
     iptables -t nat -A PREROUTING -p tcp -d 192.168.102.37 --dport 422 -j DNAT --to 192.168.102.37:22
+
+    ## Configuring the Firewall to Forward Port 8080 to Port 80
+    # Adding Forwarding Rules to the Basic Firewall
+    sudo iptables -A FORWARD -i <IN_IFACE> -o <OUT_IFACE> -d <TARGET_IP>/32 -p tcp --syn --dport 80 -m conntrack --ctstate NEW -j ACCEPT
+    sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+    # Adding the NAT Rules to Direct Packets Correctly
+    sudo iptables -t nat -A PREROUTING -i <IN_IFACE> -d <LOCAL_SERVER_IP> -p tcp --dport 8080 -j DNAT --to-destination <TARGET_IP>:80
+    sudo iptables -t nat -A POSTROUTING -o <OUT_IFACE> -p tcp --dport 80 -d <TARGET_IP> -j SNAT --to-source <LOCAL_SERVER_IP>
+
 
 * [How To Forward Ports through a Linux Gateway with Iptables](https://www.digitalocean.com/community/tutorials/how-to-forward-ports-through-a-linux-gateway-with-iptables)
 
