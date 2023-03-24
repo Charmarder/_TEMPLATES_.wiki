@@ -43,7 +43,7 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
     sudo iptables -S [chain [rulenum]]
 
 #### Basic syntax, options must be in this order:
-    sudo iptables -A <chain> -i <interface> -p <protocol (tcp/udp) > -s <source> --dport <port no.>  -j <target>
+    sudo iptables -A <chain> -i <interface> -p <protocol (tcp/udp) > -s <source> --dport <port>  -j <target>
 
 #### Example of /etc/iptables/rules.v4
     *filter
