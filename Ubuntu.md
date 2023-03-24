@@ -72,7 +72,7 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
 
 For example of **/etc/iptables/rules.v6** see [Базовая настройка безопасности Linux-систем](https://oblako.kz/help/linux/security-linux)
 
-#### Insert rules to position 1 of INPUT chain
+#### Insert rules to INPUT chain
     # Enabling Traffic on Localhost, Insert to position 1 of INPUT chain
     sudo iptables -I INPUT 1 -i lo -j ACCEPT
     # Insert 2 rules to position 15 and 16 to enable PPTP VPN
@@ -105,10 +105,10 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
     # You can use nmap to probe your own server using the following syntax:
     nmap -sS -p 80 www.cyberciti.biz
 
-    # For iptable logging rsyslog should be installed
+    # For iptable logging `rsyslog` should be installed
     sudo apt install rsyslog
     # By default, iptables logs are sent to the kernel’s message buffer.
-    # To enable log to file add line to syslog configuration file /etc/rsyslog.conf
+    # To enable log to `iptables.log` file add line to configuration file /etc/rsyslog.conf
     kern.* /var/log/iptables.log
 
 * [How to Log Linux IPTables Firewall Dropped Packets to a Log File](https://www.thegeekstuff.com/2012/08/iptables-log-packets/)
