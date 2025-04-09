@@ -83,6 +83,16 @@ For example of **/etc/iptables/rules.v6** see [Базовая настройка
 #### -D - Delete rule 15 from INPUT chain
     sudo iptables -D INPUT 15
 
+#### Backup, Save, Restore iptable
+    # /etc/iptables/rules.v4 - load when system start
+    # Backup
+    sudo iptables-save > /tmp/current.rules 
+    # Save (use one of commands)    
+    iptables-save > /etc/iptables/rules.v4 
+    netfilter-persistent save
+    # Restore
+    sudo iptables-restore < /etc/iptables/rules.v4  # if you not use save commands
+    sudo iptables-restore < /tmp/current.rules  # from backup
 
 #### Port Forwarding
     # Routes all traffic that comes to the port 442 to 22. Now ssh connection can come from both port 22 and 422.
