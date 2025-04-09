@@ -37,13 +37,11 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
 
 # Iptables – Linux Kernel Firewall (iptables -h)
 #### List the rules in a chain or all chains
-    # List the rules
-    sudo iptables -L [chain [rulenum]] -v --line-numbers
-    # Print the rules, it allows to make backup
+    # -L List the rules
+    sudo iptables [-t table] -L [chain [rulenum]] -n -v --line-numbers
+    sudo iptables -t nat -L POSTROUTING -v --line-numbers
+    # -S Print the rules, it allows to make backup
     sudo iptables -S [chain [rulenum]]
-
-#### Basic syntax, options must be in this order:
-    sudo iptables -A <chain> -i <interface> -p <protocol (tcp/udp) > -s <source> --dport <port>  -j <target>
 
 #### Example of /etc/iptables/rules.v4
     *filter
@@ -72,14 +70,17 @@ Querying open ports by using [lsof command](https://www.tecmint.com/10-lsof-comm
 
 For example of **/etc/iptables/rules.v6** see [Базовая настройка безопасности Linux-систем](https://oblako.kz/help/linux/security-linux)
 
-#### Insert rules to INPUT chain
+#### -A - Append to chain, options must be in this order:
+    sudo iptables -A <chain> -i <interface> -p <protocol (tcp/udp) > -s <source> --dport <port>  -j <target>
+
+#### -I - Insert rules to INPUT chain
     # Enabling Traffic on Localhost, Insert to position 1 of INPUT chain
     sudo iptables -I INPUT 1 -i lo -j ACCEPT
     # Insert 2 rules to position 15 and 16 to enable PPTP VPN
     sudo iptables -I INPUT 15 -p gre -j ACCEPT
     sudo iptables -I INPUT 16 -p tcp --dport 1723 -j ACCEPT
 
-#### Delete rule 15 from INPUT chain
+#### -D - Delete rule 15 from INPUT chain
     sudo iptables -D INPUT 15
 
 
