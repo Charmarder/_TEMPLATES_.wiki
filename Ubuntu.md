@@ -1,5 +1,5 @@
 # Update System Repositories and Update System
-```bash
+```shell
 sudo apt update && sudo apt upgrade
 ```
 
