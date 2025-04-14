@@ -164,9 +164,9 @@ iptables -m mark -h
 ```
 
 * [Iptables Tutorial – Securing Ubuntu VPS with Linux Firewall](https://www.hostinger.com/tutorials/iptables-tutorial#:~:text=3%20%E2%80%93%20Persisting%20Changes-,What%20is%20Iptables%2C%20and%20How%20Does%20It%20Work%3F,incoming%20and%20outgoing%20data%20packets.) - Installing Iptables, Defining Chain Rules, Persisting Changes
+* [iptables Tutorial: A Beginner's Guide to the Linux Firewall](https://phoenixnap.com/kb/iptables-tutorial-linux-firewall) - Default Tables and Chains, Targets
 
 * [The Beginner’s Guide to iptables, the Linux Firewall](https://www.howtogeek.com/177621/the-beginners-guide-to-iptables-the-linux-firewall/) - Policy Chain Default Behavior
-* [iptables Tutorial: A Beginner's Guide to the Linux Firewall](https://phoenixnap.com/kb/iptables-tutorial-linux-firewall) - Default Tables and Chains, Targets
 * [How iptables tables and chains are traversed](https://unix.stackexchange.com/questions/189905/how-iptables-tables-and-chains-are-traversed) - iptables workflow
 * [25 Most Frequently Used Linux IPTables Rules Examples](https://www.thegeekstuff.com/2011/06/iptables-rules-examples/)
 * [ВЫХОД В ИНТЕРНЕТ ЧЕРЕЗ ДОМАШНИЙ МАРШРУТИЗАТОР И VPN](https://vpnki.ru/blog-doit/default-route)
