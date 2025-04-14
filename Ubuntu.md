@@ -143,7 +143,8 @@ nmap -sS -p 80 www.cyberciti.biz
 
 # For iptable logging `rsyslog` should be installed
 sudo apt install rsyslog
-# By default, iptables logs are sent to the kernel’s message buffer.
+# By default, iptables logs are sent to /var/log/syslog (Ubuntu) or /var/log/messages (CentOS).
+tail -f /var/log/syslog | grep "iptables"
 # To enable log to `iptables.log` file add line to configuration file /etc/rsyslog.conf
 kern.* /var/log/iptables.log
 ```
