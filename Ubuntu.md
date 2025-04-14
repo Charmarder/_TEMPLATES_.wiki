@@ -137,7 +137,7 @@ sudo iptables -t nat -A POSTROUTING -o <OUT_IFACE> -p tcp --dport 80 -d <TARGET_
 ```bash
 # Use the telnet/curl command to see if firewall allows to connect to port 80:
 telnet www.cyberciti.biz 80
-curl --connect-timeout 5 <ip_or_domain:port>
+curl -I --connect-timeout 5 <ip_or_domain:port>
 # You can use nmap to probe your own server using the following syntax:
 nmap -sS -p 80 www.cyberciti.biz
 
