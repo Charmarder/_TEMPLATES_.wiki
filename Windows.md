@@ -14,9 +14,14 @@ choco upgrade notepadplusplus -y
 choco upgrade all -y
 :: ❌ Uninstall a Package
 choco uninstall notepadplusplus -y
-```
-💡 `-y` - with auto-confirm (skip "Do you want to continue?" prompt)
 
+:: 💡 -y = with auto-confirm (skip "Do you want to continue?" prompt)
+
+:: Delete form Chocolatey without uninstall program
+choco uninstall vscode --skip-autouninstaller
+:: Pin a package to suppress upgrades
+choco pin add -n=vscode
+```
 [Command Reference](https://docs.chocolatey.org/en-us/choco/commands/).
 
 
