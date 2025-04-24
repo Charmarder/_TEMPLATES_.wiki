@@ -1,4 +1,4 @@
-# [Chocolatey.org](https://chocolatey.org) - The package manager for Windows (`choco -?`)
+# [Chocolatey.org](https://chocolatey.org) - Package manager for Windows (`choco -?`)
 ```bash
 :: 📦 View Installed Packages (choco list --local-only)
 clist -lo
@@ -17,6 +17,7 @@ cuninst notepadplusplus -y
 ```
 💡 `-y` - with auto-confirm (skip "Do you want to continue?" prompt)
 
+[Command Reference](https://docs.chocolatey.org/en-us/choco/commands/).
 
 
 # Proxy
