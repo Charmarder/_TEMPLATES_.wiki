@@ -1,19 +1,19 @@
 # [Chocolatey.org](https://chocolatey.org) - Package manager for Windows (`choco -?`)
 ```bash
-:: 📦 View Installed Packages (choco list --local-only)
-clist -lo
-:: 🔎 Search a Package in the Remote Repository (choco search notepadplusplus)
-csearch notepadplusplus
-:: ➕ Install a Package (choco install notepadplusplus -y)
-cinst notepadplusplus -y
+:: 📦 View Installed Packages
+choco list
+:: 🔎 Search a Package in the Remote Repository
+choco search notepadplusplus
+:: ➕ Install a Package
+choco install notepadplusplus -y
 :: 🔄 Shows all installed packages with available updates
 choco outdated
-:: ⬆️ Upgrade a Specific Package (choco upgrade notepadplusplus -y)
-cup notepadplusplus -y
-:: ♻️ Upgrade All Installed Packages (choco upgrade all -y)
-cup all -y
-:: ❌ Uninstall a Package (choco uninstall notepadplusplus -y)
-cuninst notepadplusplus -y
+:: ⬆️ Upgrade a Specific Package
+choco upgrade notepadplusplus -y
+:: ♻️ Upgrade All Installed Packages
+choco upgrade all -y
+:: ❌ Uninstall a Package
+choco uninstall notepadplusplus -y
 ```
 💡 `-y` - with auto-confirm (skip "Do you want to continue?" prompt)
 
