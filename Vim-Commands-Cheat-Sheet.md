@@ -1,5 +1,5 @@
-## [Vundle](https://github.com/VundleVim/Vundle.vim), the plug-in manager for Vim
-Install Vundle for [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
+## [Vundle](https://github.com/VundleVim/Vundle.vim) - Vim Plugin Manager
+Install Vundle on [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
 ```bash
 # on Unix
 git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
