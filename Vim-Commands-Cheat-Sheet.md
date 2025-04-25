@@ -1,5 +1,5 @@
 ## [Vundle](https://github.com/VundleVim/Vundle.vim), the plug-in manager for Vim
-Install [Vundle](http://github.com/VundleVim/Vundle.vim):
+Install Vundle for [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
 ```bash
 # on Unix
 git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
@@ -10,12 +10,15 @@ git clone https://github.com/VundleVim/Vundle.vim.git $VIM/vimfiles/bundle/Vundl
 ## How to run VIM and open last session?
 Create Windows shortcut with command ‘gvim.exe -bd -c SessionOpenLast’
 
-## Location of vimrc
+## Configuration file `.vimrc`
+### Location of `.vimrc`
     :version
     :echo expand('~')
     :echo $HOME
     :echo $VIM
     :echo $VIMRUNTIME
+### Execute (apply) the current file you edit, e.g. `.vimrc`
+    :source %
 
 ## Open, Save, Exit
     :e {file}        Edit {file}
