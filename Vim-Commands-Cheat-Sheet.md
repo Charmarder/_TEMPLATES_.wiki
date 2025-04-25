@@ -1,4 +1,13 @@
-#### How to run VIM and open last session?
+## [Vundle](https://github.com/VundleVim/Vundle.vim), the plug-in manager for Vim
+Install [Vundle](http://github.com/VundleVim/Vundle.vim):
+```bash
+# on Unix
+git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+# on Windows ($VIM - path where VIN is installed)
+git clone https://github.com/VundleVim/Vundle.vim.git $VIM/vimfiles/bundle/Vundle.vim
+```
+
+## How to run VIM and open last session?
 Create Windows shortcut with command ‘gvim.exe -bd -c SessionOpenLast’
 
 ## Location of vimrc
