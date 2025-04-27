@@ -1,10 +1,24 @@
 ## [Vundle](https://github.com/VundleVim/Vundle.vim) - Vim Plugin Manager
-Install Vundle on [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
+### Install Vundle on [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
 ```bash
 # on Unix
 git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
 # on Windows ($VIM - path where VIN is installed)
 git clone https://github.com/VundleVim/Vundle.vim.git $VIM/vimfiles/bundle/Vundle.vim
+```
+### Supported URIs
+```
+1. GitHub is used when a user/repo is passed to `Plugin`.
+  Plugin 'VundleVim/Vundle.vim' => https://github.com/VundleVim/Vundle.vim
+
+2. Vim Scripts - any single word without a slash '/'.
+  Plugin 'ctrlp.vim' => https://github.com/vim-scripts/ctrlp.vim
+
+3. Other Git URIs - No modification is performed on valid URIs
+  Plugin 'git://git.wincent.com/command-t.git'
+
+4. Local Plugins - git repos on your local machine 'file://' (handy when developing plugins locally)
+  Plugin 'file:///path/from/root/to/plugin'
 ```
 
 ## How to run VIM and open last session?
