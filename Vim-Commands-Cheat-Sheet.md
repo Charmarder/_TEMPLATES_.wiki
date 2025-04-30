@@ -31,6 +31,15 @@ Create Windows shortcut with command ‘gvim.exe -bd -c SessionOpenLast’
     :echo $HOME
     :echo $VIM
     :echo $VIMRUNTIME
+### Debug commands
+```bash
+" Show value of any option
+:set backupdir?
+" Shows the value and where it was set (e.g. .vimrc, plugin, etc.)
+:verbose set backupdir?
+" Prints the current value of backupdir option as list
+:echo split(&backupdir, ',')
+```
 ### Execute (apply) the current file you edit, e.g. `.vimrc`
     :source %
 
