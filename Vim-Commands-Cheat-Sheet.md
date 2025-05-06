@@ -1,36 +1,68 @@
-## [Vundle](https://github.com/VundleVim/Vundle.vim) - Vim Plugin Manager
-### Install Vundle on [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
+## Vim Plugin Manager
+### 1. Install [Vundle](https://github.com/VundleVim/Vundle.vim) on [Unix](http://github.com/VundleVim/Vundle.vim) and [Windows](https://github.com/VundleVim/Vundle.vim/wiki/Vundle-for-Windows):
 ```bash
 # on Unix
 git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
 # on Windows ($VIM - path where VIN is installed)
 git clone https://github.com/VundleVim/Vundle.vim.git $VIM/vimfiles/bundle/Vundle.vim
 ```
+### 2. Install [vim-plug](https://github.com/junegunn/vim-plug) on Unix and Windows:
+```bash
+# on Unix
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+# on Windows ($VIM - path where VIN is installed)
+curl -fLo $VIM/vimfiles/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+```
+
 ### Supported URIs
-```
-1. GitHub is used when a user/repo is passed to `Plugin`.
-  Plugin 'VundleVim/Vundle.vim' => https://github.com/VundleVim/Vundle.vim
+```vim
+" Shorthand notation for GitHub; translates to https://github.com/junegunn/seoul256.vim.git
+Plug 'junegunn/seoul256.vim'
 
-2. Vim Scripts - any single word without a slash '/'.
-  Plugin 'ctrlp.vim' => https://github.com/vim-scripts/ctrlp.vim
+" Any valid git URL is allowed
+Plug 'https://github.com/junegunn/vim-easy-align.git'
 
-3. Other Git URIs - No modification is performed on valid URIs
-  Plugin 'git://git.wincent.com/command-t.git'
-
-4. Local Plugins - git repos on your local machine 'file://' (handy when developing plugins locally)
-  Plugin 'file:///path/from/root/to/plugin'
+" Unmanaged plugin (manually installed and updated)
+Plug '~/my-prototype-plugin'
 ```
 
-## How to run VIM and open last session?
-Create Windows shortcut with command ‘gvim.exe -bd -c SessionOpenLast’
+## How to keep track of last used session and autoload it without any plugin?
+```vim
+" It will save and restore g:LAST_SESSION to viminfo file
+set viminfo+=!  " save and restore global variables that start with an uppercase letter, and don't contain a lowercase letter
+set sessionoptions=curdir,folds,help,tabpages,unix,winpos
+
+" 📌 1. Update g:LAST_SESSION variable when loading any session
+" autocmd SessionLoadPost * if v:this_session !=# '' && filereadable(v:this_session) | let g:LAST_SESSION = v:this_session | endif
+autocmd BufReadPost * if v:this_session !=# '' && filereadable(v:this_session) | let g:LAST_SESSION = v:this_session | endif
+
+" 🚀 2. Automatically load the last session when running without arguments (timer_start - required Vim 8.0+)
+autocmd VimEnter * call timer_start(10, {-> LoadLastSession()})
+function! LoadLastSession()
+  if argc() == 0 && exists('g:LAST_SESSION') && filereadable(g:LAST_SESSION)
+    execute 'source' fnameescape(g:LAST_SESSION)
+  endif
+endfunction
+
+" 💾 3. If you need auto save on exit Vim
+autocmd VimLeavePre * if exists('g:LAST_SESSION') && g:LAST_SESSION !=# '' | execute 'mksession!' fnameescape(g:LAST_SESSION) | endif
+```
 
 ## Configuration file `.vimrc`
-### Location of `.vimrc`
-    :version
-    :echo expand('~')
-    :echo $HOME
-    :echo $VIM
-    :echo $VIMRUNTIME
+### Location of vim files
+```vim
+" Location of `.vimrc`
+:echo $MYVIMRC
+" Other useful commands
+:version
+:echo expand('~')
+:echo $HOME
+:echo $VIM
+:echo $VIMRUNTIME
+
+" Execute (apply) the current file you edit, e.g. `.vimrc`
+:source %
+```
 ### Debug commands
 ```bash
 " Show value of any option
@@ -40,8 +72,6 @@ Create Windows shortcut with command ‘gvim.exe -bd -c SessionOpenLast’
 " Prints the current value of backupdir option as list
 :echo split(&backupdir, ',')
 ```
-### Execute (apply) the current file you edit, e.g. `.vimrc`
-    :source %
 
 ## Open, Save, Exit
     :e {file}        Edit {file}
