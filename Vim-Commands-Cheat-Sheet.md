@@ -49,6 +49,8 @@ Plug '~/my-prototype-plugin'
 :verbose set backupdir?
 " Prints the current value of backupdir option as list
 :echo split(&backupdir, ',')
+" Copy output of 'verbose map <s-tab>' to system clipboard
+:redir @+ | verbose map <s-tab> | redir END
 ```
 ### How to keep track of last used session and autoload it without any plugin?
 ```vim
