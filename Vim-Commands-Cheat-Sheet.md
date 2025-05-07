@@ -26,7 +26,31 @@ Plug 'https://github.com/junegunn/vim-easy-align.git'
 Plug '~/my-prototype-plugin'
 ```
 
-## How to keep track of last used session and autoload it without any plugin?
+## Configuration file `.vimrc`
+### Location of vim files
+```vim
+" Location of `.vimrc`
+:echo $MYVIMRC
+" Other useful commands
+:version
+:echo expand('~')
+:echo $HOME
+:echo $VIM
+:echo $VIMRUNTIME
+
+" Execute (apply) the current file you edit, e.g. `.vimrc`
+:source %
+```
+### Debug commands
+```vim
+" Show value of any option
+:set backupdir?
+" Shows the value and where it was set (e.g. .vimrc, plugin, etc.)
+:verbose set backupdir?
+" Prints the current value of backupdir option as list
+:echo split(&backupdir, ',')
+```
+### How to keep track of last used session and autoload it without any plugin?
 ```vim
 " It will save and restore g:LAST_SESSION to viminfo file
 set viminfo+=!  " save and restore global variables that start with an uppercase letter, and don't contain a lowercase letter
@@ -47,32 +71,7 @@ endfunction
 " 💾 3. If you need auto save on exit Vim
 autocmd VimLeavePre * if exists('g:LAST_SESSION') && g:LAST_SESSION !=# '' | execute 'mksession!' fnameescape(g:LAST_SESSION) | endif
 ```
-
-## Configuration file `.vimrc`
-### Location of vim files
-```vim
-" Location of `.vimrc`
-:echo $MYVIMRC
-" Other useful commands
-:version
-:echo expand('~')
-:echo $HOME
-:echo $VIM
-:echo $VIMRUNTIME
-
-" Execute (apply) the current file you edit, e.g. `.vimrc`
-:source %
-```
-### Debug commands
-```bash
-" Show value of any option
-:set backupdir?
-" Shows the value and where it was set (e.g. .vimrc, plugin, etc.)
-:verbose set backupdir?
-" Prints the current value of backupdir option as list
-:echo split(&backupdir, ',')
-```
-
+# Commands Cheat Sheet
 ## Open, Save, Exit
     :e {file}        Edit {file}
     gf               Goto file. Edit the file whose name is under or after the cursor
@@ -96,14 +95,17 @@ autocmd VimLeavePre * if exists('g:LAST_SESSION') && g:LAST_SESSION !=# '' | exe
     :help netrw-putty
 
 ## Motion commands
-    hjkl        Moving cursor around
-    0 | $       To begin/end of line
-    ^           To first non-blank character of the line
-    G           To end of file
-    :<n>        Go to #n line
-    { | }       Move backward/forward paragraph
-    [[ | ]]     Move backward/forward section
-    %           To jump between matching ([{}])
+    hjkl                 Moving cursor around
+    <Ctrl-d> | <Ctrl-u>  Half page (screen) down/up
+    <Ctrl-y> | <Ctrl-e>  One line up/down, without cursor position move
+    0 | $                To begin/end of line
+    ^                    To first non-blank character of the line
+    w | b                One word to the right/left
+    gg | G               To begin/end of file
+    [N]G | :<N>          Go to #N line
+    { | }                Move backward/forward paragraph
+    [[ | ]]              Move backward/forward section
+    %                    To jump between matching ([{}])
 
 ## Searching and Substituting (Replacing)
     /{pattern}           Search forward for {pattern}
@@ -133,6 +135,7 @@ autocmd VimLeavePre * if exists('g:LAST_SESSION') && g:LAST_SESSION !=# '' | exe
     CTR+r,=,<expr>   Insert <expr> (e.g. 5*2 - 3)
     ESC              To View mode
     . (dot)          Repeat last change (editing)
+    [N]~ (tilde)     Switch low/upper case of N characters
 
 http://funix.ru/programs_utilities/vim-redaktirovanie-fajlov-osnovy-raboty.html 
 
@@ -252,10 +255,11 @@ http://vim.wikia.com/wiki/Using_marks
     zw                               wrong word
     zG                               ignore word
  
-## Working with coding 
+## Working with encoding 
     e ++enc=<encoding name>         edit file in encoding
     w ++enc=<encoding name>         save file in new encoding
     set fileencodings=utf-8,koi8-r  automatically defined encodings by priority
+    set fileformat=unix,dos         file end-of-line (<EOL>) formats
 
 ## Print
     :ha[rdcopy]                     print document
