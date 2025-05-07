@@ -51,6 +51,8 @@ Plug '~/my-prototype-plugin'
 :echo split(&backupdir, ',')
 " Copy output of 'verbose map <s-tab>' to system clipboard
 :redir @+ | verbose map <s-tab> | redir END
+" to new buffer
+:new | put =execute('verbose map <s-tab>')
 ```
 ### How to keep track of last used session and autoload it without any plugin?
 ```vim
