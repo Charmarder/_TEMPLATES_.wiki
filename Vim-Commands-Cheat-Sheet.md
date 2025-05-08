@@ -55,13 +55,13 @@ Plug '~/my-prototype-plugin'
 " to new buffer
 :new | put =execute('verbose map <s-tab>')
 ```
-### How to keep track of last used session and autoload it without any plugin?
+### How to keep track of last used session, save and autoload it without any plugin?
 ```vim
 " It will save and restore g:LAST_SESSION to viminfo file
 set viminfo+=!  " save and restore global variables that start with an uppercase letter, and don't contain a lowercase letter
 set sessionoptions=curdir,folds,help,tabpages,unix,winpos
 
-" 📌 1. Update g:LAST_SESSION variable when loading any session
+" 📌 1. Update g:LAST_SESSION variable when loading any session/file
 " autocmd SessionLoadPost * if v:this_session !=# '' && filereadable(v:this_session) | let g:LAST_SESSION = v:this_session | endif
 autocmd BufReadPost * if v:this_session !=# '' && filereadable(v:this_session) | let g:LAST_SESSION = v:this_session | endif
 
@@ -73,8 +73,12 @@ function! LoadLastSession()
   endif
 endfunction
 
-" 💾 3. If you need auto save on exit Vim
-autocmd VimLeavePre * if exists('g:LAST_SESSION') && g:LAST_SESSION !=# '' | execute 'mksession!' fnameescape(g:LAST_SESSION) | endif
+" 💾 3. Update g:LAST_SESSION on exit Vim
+autocmd VimLeavePre * if v:this_session !=# '' && filereadable(v:this_session) | 
+  \   let g:LAST_SESSION = v:this_session |
+"  If you need auto save: do it here or use e.g. Startify plugin 
+"  \   execute 'mksession!' fnameescape(g:LAST_SESSION) | 
+  \ endif
 ```
 # Commands Cheat Sheet
 ## Open, Save, Exit
