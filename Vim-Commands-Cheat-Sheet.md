@@ -65,21 +65,26 @@ set sessionoptions=curdir,folds,help,tabpages,unix,winpos
 " autocmd SessionLoadPost * if v:this_session !=# '' && filereadable(v:this_session) | let g:LAST_SESSION = v:this_session | endif
 autocmd BufReadPost * if v:this_session !=# '' && filereadable(v:this_session) | let g:LAST_SESSION = v:this_session | endif
 
-" 🚀 2. Automatically load the last session when running without arguments (timer_start - required Vim 8.0+)
+" 💾 2. Update g:LAST_SESSION on exit Vim
+autocmd VimLeavePre * if v:this_session !=# '' && filereadable(v:this_session) | 
+  \   let g:LAST_SESSION = v:this_session |
+"  If you need auto save: do it here or use plugin, e.g. Startify
+"  \   execute 'mksession!' fnameescape(g:LAST_SESSION) | 
+  \ endif
+
+" 🚀 3. Automatically load the last session when running without arguments (feedkeys() for delay, analog timer_start(), but work in Vim < 8.0)
+" 3.1. timer_start() version - for Vim 8.0+
 autocmd VimEnter * call timer_start(10, {-> LoadLastSession()})
 function! LoadLastSession()
   if argc() == 0 && exists('g:LAST_SESSION') && filereadable(g:LAST_SESSION)
     execute 'source' fnameescape(g:LAST_SESSION)
   endif
 endfunction
-
-" 💾 3. Update g:LAST_SESSION on exit Vim
-autocmd VimLeavePre * if v:this_session !=# '' && filereadable(v:this_session) | 
-  \   let g:LAST_SESSION = v:this_session |
-"  If you need auto save: do it here or use e.g. Startify plugin 
-"  \   execute 'mksession!' fnameescape(g:LAST_SESSION) | 
-  \ endif
+" 3.2. feedkeys() version - universal
+autocmd VimEnter * if argc() == 0 && exists('g:LAST_SESSION') && filereadable(g:LAST_SESSION) |
+  \ call feedkeys(":so " . fnameescape(g:LAST_SESSION) . "\n", "n") | endif
 ```
+
 # Commands Cheat Sheet
 ## Open, Save, Exit
     :e {file}        Edit {file}
