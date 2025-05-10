@@ -73,16 +73,15 @@ autocmd VimLeavePre * if v:this_session !=# '' && filereadable(v:this_session) |
   \ endif
 
 " 🚀 3. Automatically load the last session when running without arguments (feedkeys() for delay, analog timer_start(), but work in Vim < 8.0)
-" 3.1. timer_start() version - for Vim 8.0+
-autocmd VimEnter * call timer_start(10, {-> LoadLastSession()})
 function! LoadLastSession()
   if argc() == 0 && exists('g:LAST_SESSION') && filereadable(g:LAST_SESSION)
     execute 'source' fnameescape(g:LAST_SESSION)
   endif
 endfunction
+" 3.1. timer_start() version - for Vim 8.0+
+autocmd VimEnter * call timer_start(10, {-> LoadLastSession()})
 " 3.2. feedkeys() version - universal
-autocmd VimEnter * if argc() == 0 && exists('g:LAST_SESSION') && filereadable(g:LAST_SESSION) |
-  \ call feedkeys(":so " . fnameescape(g:LAST_SESSION) . "\n", "n") | endif
+autocmd VimEnter * call feedkeys(":call LoadLastSession()\n", "n") | endif
 ```
 
 # Commands Cheat Sheet
