@@ -81,7 +81,7 @@ endfunction
 " 3.1. timer_start() version - for Vim 8.0+
 autocmd VimEnter * call timer_start(10, {-> LoadLastSession()})
 " 3.2. feedkeys() version - universal
-autocmd VimEnter * call feedkeys(":call LoadLastSession()\n", "n") | endif
+autocmd VimEnter * call feedkeys(":call LoadLastSession()\n", "n")
 ```
 
 # Commands Cheat Sheet
